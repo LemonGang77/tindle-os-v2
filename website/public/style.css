@@ -1,0 +1,46 @@
+@font-face { font-family: Display; src: url(tindle-display.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: Read; src: url(tindle-read.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Text; src: url(tindle-text.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Text; src: url(tindle-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+/* Shared by every page. On the homepage valley.js sets --sky, --near and --far from the hour and the season. */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#fcfdfe, #10141c); --ink: light-dark(#1c2632, #e9eef4); --grey: light-dark(#5b6673, #9aa7b6);
+  --pale: light-dark(#b3bdc8, #4b5768); --mist: light-dark(#e9eef2, #202836); --side: clamp(1rem, 4vw, 3rem);
+  --sky: #16283a; --near: #234052; --far: #9db4c6; --accent: light-dark(var(--near), var(--far)); --on: light-dark(#fff, #10141c);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.45 Text, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, .name { font-family: Display, Georgia, serif; font-weight: 400; line-height: 1.1; margin: 0; }
+h1 { font-size: 3rem; letter-spacing: -.01em; } h2 { font-size: 2rem; } h3 { font-size: 1.0625rem; margin: 1.75rem 0 .25rem; }
+p { margin: 0; } ul { list-style: none; margin: 0; padding: 0; }
+.quiet, .lead { color: var(--grey); } .quiet { font-size: .9375rem; } .lead { margin: .5rem 0 1.25rem; max-width: 34rem; }
+.problem { color: light-dark(#9d1c1c, #ff9e9e); font-size: .9375rem; } .problem:empty, #heard:empty { display: none; }
+a { color: inherit; }
+
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 2px solid var(--accent); border-radius: 999px; padding: .5rem 1.125rem; background: var(--accent); color: var(--on); white-space: nowrap; }
+button.line { background: none; color: var(--ink); border-color: var(--pale); } button.plain { background: none; border-color: transparent; color: var(--grey); padding-inline: .5rem; }
+button.line:hover { background: var(--mist); } button.plain:hover { color: var(--ink); } button:disabled { opacity: .45; cursor: default; }
+input:not([type=checkbox], [type=range], [type=radio]) { border: 2px solid var(--pale); border-radius: 999px; padding: .5rem 1.125rem; background: none; min-width: 0; }
+input::placeholder { color: var(--grey); opacity: 1; }
+input:not([type=checkbox], [type=range], [type=radio]):focus { border-color: var(--ink); outline: none; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.row, form:not(#login) { display: flex; flex-wrap: wrap; gap: .625rem; align-items: center; } form:not(#login) input { flex: 1 1 12rem; }
+
+/* The row of links: the homepage's and the signed-in pages'. */
+.name { font-size: 1.75rem; text-decoration: none; white-space: nowrap; }
+nav { display: flex; gap: .375rem; } nav a { text-decoration: none; padding: .4375rem .875rem; border-radius: 999px; display: flex; gap: .5rem; align-items: center; } nav a:hover, .sky:hover { background: rgb(255 255 255 / .22); } nav a[aria-current] { background: rgb(255 255 255 / .34); font-weight: 700; } .dark nav a[aria-current] { background: rgb(255 255 255 / .2); }
+main { padding: 2rem var(--side) 6rem; max-width: 88rem; margin: 0 auto; }
+
+/* The guide. */
+.plain-bar { position: sticky; top: 0; z-index: 5; background: var(--paper); display: flex; justify-content: space-between; align-items: center; padding: 1rem var(--side); } .links a { margin-right: 1rem; } #away { margin-top: 1rem; } #guide .lead { margin-top: .5rem; } #guide article { display: grid; grid-template-columns: 6rem minmax(0, 46rem); gap: 1rem 2.5rem; padding: 2rem 0; } #guide img { width: 5.5rem; height: 5.5rem; object-fit: contain; background: #fff; border-radius: 1.5rem; padding: .625rem; box-shadow: inset 0 0 0 2px var(--mist); } #guide p { margin: .75rem 0; } #guide dl { margin: 1rem 0; } #guide dl div { display: grid; grid-template-columns: minmax(8rem, 15rem) 1fr; gap: .25rem 1.5rem; padding: .625rem 0; } #guide dt { font-weight: 700; } #guide dd { margin: 0; }
+
+@media (max-width: 56.24rem) {
+  nav { position: fixed; z-index: 5; inset: auto 0 0; background: var(--paper); color: var(--grey); gap: 0; padding: .375rem .25rem calc(.375rem + env(safe-area-inset-bottom)); box-shadow: 0 -1px var(--mist); }
+  nav a { flex: 1; flex-direction: column; gap: .125rem; font-size: .8125rem; padding: .125rem; } nav a::before { box-sizing: content-box; width: 1.5rem; height: 1.5rem; } nav a:hover { background: none; } nav a[aria-current], .dark nav a[aria-current] { background: none; color: var(--accent); }
+  #guide article { grid-template-columns: 1fr; } #guide dl div { grid-template-columns: 1fr; } nav a { font-size: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
